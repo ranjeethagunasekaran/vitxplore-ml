@@ -3,7 +3,6 @@ import joblib
 
 app = FastAPI()
 
-# Load trained model
 model = joblib.load("domain_model.pkl")
 
 @app.get("/")
@@ -12,11 +11,6 @@ def home():
 
 @app.post("/predict")
 def predict(data: dict):
-
     text = data["text"]
-
     prediction = model.predict([text])[0]
-
-    return {
-        "predicted_domain": prediction
-    }
+    return {"predicted_domain": prediction}
